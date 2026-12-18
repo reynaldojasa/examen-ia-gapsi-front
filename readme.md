@@ -67,14 +67,16 @@ Desarrollado siguiendo **SDD (Spec-Driven Development)**: la especificación fun
 y validar cada componente. Evidencia de los agentes ANA/Dev/QA por fase en `/ia/*.md`.
 
 ## Pruebas
-`npm run test` → Vitest + React Testing Library, **8/8 passed**
-(`TaskItem` tachado/formatos, `TaskList` estados vacío/error, `AuthGuard` bloqueo sin sesión).
-Guía de pruebas manuales end-to-end (login real, scroll infinito, logout por token expirado)
-en `ia/qa-fase3.md` — pendiente de ejecutar hasta tener credenciales OAuth reales.
+`npm run test` → Vitest + React Testing Library, **11/11 passed**
+(`TaskItem` tachado/formatos, `TaskList` estados vacío/error, `AuthGuard` bloqueo sin sesión,
+`AuthContext` persistencia de sesión). Guía de pruebas manuales end-to-end en `ia/qa-fase3.md`;
+el ciclo de QA real en navegador (login genuino) está documentado en el repo del backend
+(`ia/qa-bugs-para-dev.md`).
 
 ## Despliegue
-**Pendiente** (diferido por decisión del usuario): build de producción (`npm run build`) →
-Firebase Hosting, apuntando `VITE_API_BASE_URL` al Gateway desplegado en Cloud Run.
+Desplegado en **Firebase Hosting**: https://examen-ia-gapsi-518117.web.app — apunta al Gateway de
+producción en Cloud Run. Pasos, y los dos ajustes manuales posteriores (CORS del Gateway y
+orígenes autorizados del Client ID de Google), en `deploy/README.md`.
 
 ## Licencia / uso
 Proyecto desarrollado exclusivamente para el examen práctico de GAPSI.
