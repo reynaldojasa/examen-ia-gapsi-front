@@ -68,8 +68,14 @@ URL base configurable vía `VITE_API_BASE_URL` (variable de entorno, no hardcode
 ## 6. Autenticación Google SSO en React
 - Librería: `@react-oauth/google` (envoltorio de Google Identity Services).
 - Flujo: botón de login → `credentialResponse.credential` es el `id_token` (JWT) → se guarda en
-  `AuthContext` (en memoria; no persistido en `localStorage` para reducir superficie de XSS —
-  se vuelve a pedir login si se recarga la página, aceptable para el alcance del examen).
+  `AuthContext` y en `sessionStorage` (clave `taskmanager.idToken`).
+- **Persistencia (actualizado tras QA, decisión del usuario):** el token se guarda en
+  `sessionStorage` para sobrevivir a un F5/recarga de página. Al montar `AuthProvider`, se lee
+  el token guardado y se valida su claim `exp` (si venció, se descarta silenciosamente y se pide
+  login de nuevo). `sessionStorage` se limpia solo al cerrar la pestaña/navegador — es el punto
+  medio elegido entre memoria pura (se perdía todo al recargar) y `localStorage` (persistiría
+  indefinidamente entre sesiones del SO). Sigue siendo legible por un XSS igual que `localStorage`;
+  aceptado como riesgo conocido para el alcance de este examen.
 - `Client ID` configurable vía `VITE_GOOGLE_CLIENT_ID`.
 
 ## 7. Patrones de diseño (frontend)
